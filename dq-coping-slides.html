@@ -364,6 +364,24 @@ ZxABRcAbyAs0SHAyVvVXR1CcqLKfSrNQJULMisGXTA4miNfzLBHhs2toj1x0CteGC0uPf1l0YtijKLEt
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+
+/* === interactive layer === */
+body { background:#000; }
+.slide { display:none; margin:0 auto; }
+.slide.active { display:block; }
+.choice { cursor:pointer; }
+.choice .result { visibility:hidden; opacity:0; transition:opacity .35s; }
+.choice.revealed .result { visibility:visible; opacity:1; }
+.choice.revealed { outline:2px solid #ffd94a; outline-offset:2px; }
+.window li.choice { padding-right:6px; }
+.window li.choice:not(.revealed)::after { content:" ？"; color:#ffd94a; }
+.final { visibility:hidden; opacity:0; transition:opacity .5s; }
+.final.show { visibility:visible; opacity:1; }
+#nav { position:fixed; left:0; right:0; bottom:10px; display:flex; gap:14px; justify-content:center; align-items:center; z-index:99; font-family:sans-serif; }
+#nav button { background:#111; color:#fff; border:2px solid #fff; border-radius:6px; padding:8px 22px; font-size:17px; cursor:pointer; }
+#nav button:disabled { opacity:.35; cursor:default; }
+#counter { color:#fff; font-size:16px; min-width:64px; text-align:center; }
+#hint { position:fixed; top:8px; right:12px; color:#bbb; font-size:13px; font-family:sans-serif; z-index:99; }
 </style>
 </head>
 <body>
@@ -375,14 +393,14 @@ ZxABRcAbyAs0SHAyVvVXR1CcqLKfSrNQJULMisGXTA4miNfzLBHhs2toj1x0CteGC0uPf1l0YtijKLEt
   <div class="window">
     <p class="label">どうする？ コマンドをえらぼう</p>
     <ul>
-      <li>▶ その場で言い返す<span>すっきりするけど、関係が燃えやすい</span></li>
-      <li>▶ 笑って流す<span>その場は収まるけど、モヤモヤが残ることも</span></li>
-      <li>▶ あとで信頼できる友だちに確認する<span>事実と自分の解釈を分けて考えられる</span></li>
-      <li>▶ 距離を取って、その場を離れる<span>全部話さない・誘いを断るも立派な防御</span></li>
+      <li class="choice" tabindex="0">▶ その場で言い返す<span class="result">すっきりするけど、関係が燃えやすい</span></li>
+      <li class="choice" tabindex="0">▶ 笑って流す<span class="result">その場は収まるけど、モヤモヤが残ることも</span></li>
+      <li class="choice" tabindex="0">▶ あとで信頼できる友だちに確認する<span class="result">事実と自分の解釈を分けて考えられる</span></li>
+      <li class="choice" tabindex="0">▶ 距離を取って、その場を離れる<span class="result">全部話さない・誘いを断るも立派な防御</span></li>
     </ul>
   </div>
 </div>
-<div class="message">敵は <strong>人ではなく、そのひとこと</strong> です。「へえ、その服かわいいね。……勇気あるよね？」と傷ついたら、相手を決めつけず、行為と自分の気持ちを見てみよう。</div>
+<div class="message final">敵は <strong>人ではなく、そのひとこと</strong> です。「へえ、その服かわいいね。……勇気あるよね？」と傷ついたら、相手を決めつけず、行為と自分の気持ちを見てみよう。</div>
 
 </section>
 <section class="slide" id="test-anxiety">
@@ -390,14 +408,14 @@ ZxABRcAbyAs0SHAyVvVXR1CcqLKfSrNQJULMisGXTA4miNfzLBHhs2toj1x0CteGC0uPf1l0YtijKLEt
 <h2>テストまえのふあんが あらわれた！</h2>
 <div class="battle">
   <div class="steps-list">
-    <div class="step-row"><div class="step-num">1</div><div><h3>小さく分ける</h3><p>「全部やる」を「この1ページだけ」に変える。敵を小さくすると戦える。</p></div></div>
-    <div class="step-row"><div class="step-num">2</div><div><h3>25分だけ やってみる</h3><p>タイマーをかけたら、終わったら休んでいい。始めるハードルを下げる作戦。</p></div></div>
-    <div class="step-row"><div class="step-num">3</div><div><h3>前日は 早めに寝る</h3><p>睡眠は記憶のセーブ機能。徹夜は攻撃力も集中力も下げる。</p></div></div>
-    <div class="step-row"><div class="step-num">4</div><div><h3>当日は 深呼吸して入る</h3><p>ゆっくり吐く呼吸で、心拍を落ち着けてから問題を開く。</p></div></div>
+    <div class="step-row choice" tabindex="0"><div class="step-num">1</div><div class="result"><h3>小さく分ける</h3><p>「全部やる」を「この1ページだけ」に変える。敵を小さくすると戦える。</p></div></div>
+    <div class="step-row choice" tabindex="0"><div class="step-num">2</div><div class="result"><h3>25分だけ やってみる</h3><p>タイマーをかけたら、終わったら休んでいい。始めるハードルを下げる作戦。</p></div></div>
+    <div class="step-row choice" tabindex="0"><div class="step-num">3</div><div class="result"><h3>前日は 早めに寝る</h3><p>睡眠は記憶のセーブ機能。徹夜は攻撃力も集中力も下げる。</p></div></div>
+    <div class="step-row choice" tabindex="0"><div class="step-num">4</div><div class="result"><h3>当日は 深呼吸して入る</h3><p>ゆっくり吐く呼吸で、心拍を落ち着けてから問題を開く。</p></div></div>
   </div>
   <div><img src="data:image/png;base64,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" alt="テスト用紙と時計に囲まれた雲のモンスター"></div>
 </div>
-<div class="message">不安は <strong>「大事にしたい」サイン</strong> でもあります。ゼロにするのではなく、小さく分けて扱える大きさにしよう。</div>
+<div class="message final">不安は <strong>「大事にしたい」サイン</strong> でもあります。ゼロにするのではなく、小さく分けて扱える大きさにしよう。</div>
 
 </section>
 <section class="slide" id="sns-fatigue">
@@ -408,14 +426,14 @@ ZxABRcAbyAs0SHAyVvVXR1CcqLKfSrNQJULMisGXTA4miNfzLBHhs2toj1x0CteGC0uPf1l0YtijKLEt
   <div class="window">
     <p class="label">どうぐと設定で たたかおう</p>
     <ul>
-      <li>▶ 通知を切る<span>呼ばれたときだけ見る形に変える</span></li>
-      <li>▶ 見る時間を決める<span>寝る前1時間は置く、など自分のルールで</span></li>
-      <li>▶ 既読を気にしすぎない<span>返信の速さは、仲の良さとイコールではない</span></li>
-      <li>▶ 画面を置いて休む<span>目と頭を休めるのも回復コマンド</span></li>
+      <li class="choice" tabindex="0">▶ 通知を切る<span class="result">呼ばれたときだけ見る形に変える</span></li>
+      <li class="choice" tabindex="0">▶ 見る時間を決める<span class="result">寝る前1時間は置く、など自分のルールで</span></li>
+      <li class="choice" tabindex="0">▶ 既読を気にしすぎない<span class="result">返信の速さは、仲の良さとイコールではない</span></li>
+      <li class="choice" tabindex="0">▶ 画面を置いて休む<span class="result">目と頭を休めるのも回復コマンド</span></li>
     </ul>
   </div>
 </div>
-<div class="message">比べる相手が増えると、心は疲れます。<strong>見る量を自分で選ぶ</strong> ことが、SNSとの上手な付き合い方です。</div>
+<div class="message final">比べる相手が増えると、心は疲れます。<strong>見る量を自分で選ぶ</strong> ことが、SNSとの上手な付き合い方です。</div>
 
 </section>
 <section class="slide" id="sleep-tired">
@@ -426,12 +444,12 @@ ZxABRcAbyAs0SHAyVvVXR1CcqLKfSrNQJULMisGXTA4miNfzLBHhs2toj1x0CteGC0uPf1l0YtijKLEt
   <div class="bar"><p class="bar-label">MP（心の元気）</p><div class="track"><div class="fill-mp"></div></div></div>
 </div>
 <div class="cmd-grid">
-  <div class="cmd-card"><h3>▶ 宿場で休む</h3><p>寝る前のスマホを控え、同じ時刻に起きる。短い昼寝は20分までが目安。</p></div>
-  <div class="cmd-card"><h3>▶ 回復アイテムを使う</h3><p>ごはん、お風呂、軽く体を動かす、日光を浴びる。小さな回復を重ねる。</p></div>
-  <div class="cmd-card"><h3>▶ セーブする</h3><p>頭の中でぐるぐるする心配は、紙やメモに書き出して今日は閉じる。</p></div>
-  <div class="cmd-card"><h3>▶ 戦いを休む</h3><p>体力が赤いときは、無理に戦わない。休むことは逃げではなく回復。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ 宿場で休む</h3><p class="result">寝る前のスマホを控え、同じ時刻に起きる。短い昼寝は20分までが目安。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ 回復アイテムを使う</h3><p class="result">ごはん、お風呂、軽く体を動かす、日光を浴びる。小さな回復を重ねる。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ セーブする</h3><p class="result">頭の中でぐるぐるする心配は、紙やメモに書き出して今日は閉じる。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ 戦いを休む</h3><p class="result">体力が赤いときは、無理に戦わない。休むことは逃げではなく回復。</p></div>
 </div>
-<div class="message">眠れない日が続く、朝起きられない、授業に集中できない——そんなときは <strong>一人で抱えず、大人に相談</strong> してください。</div>
+<div class="message final">眠れない日が続く、朝起きられない、授業に集中できない——そんなときは <strong>一人で抱えず、大人に相談</strong> してください。</div>
 
 </section>
 <section class="slide" id="failure">
@@ -440,14 +458,59 @@ ZxABRcAbyAs0SHAyVvVXR1CcqLKfSrNQJULMisGXTA4miNfzLBHhs2toj1x0CteGC0uPf1l0YtijKLEt
 <h2 style="text-align:center;">シッパイして、オチコミが あらわれた！</h2>
 <p style="max-width:820px;text-align:center;">部活のミス、志望校、友だちとのすれ違い。落ち込むのは、頑張った証拠でもあります。やられた経験も、次に進む経験値になります。</p>
 <div class="cmd-grid" style="width:100%;text-align:left;">
-  <div class="cmd-card"><h3>▶ 泣いてもいい・休んでもいい</h3><p>気持ちを無理に消さない。まずは回復が先。</p></div>
-  <div class="cmd-card"><h3>▶ 原因を1つだけ見る</h3><p>「全部ダメ」ではなく、次に変えられる点を1つだけ探す。</p></div>
-  <div class="cmd-card"><h3>▶ 小さな成功を思い出す</h3><p>できたことリストは、次の戦いの装備になる。</p></div>
-  <div class="cmd-card"><h3>▶ たすけをよぶ</h3><p>先生、家族、友だち、スクールカウンセラー。いつでも選べるコマンド。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ 泣いてもいい・休んでもいい</h3><p class="result">気持ちを無理に消さない。まずは回復が先。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ 原因を1つだけ見る</h3><p class="result">「全部ダメ」ではなく、次に変えられる点を1つだけ探す。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ 小さな成功を思い出す</h3><p class="result">できたことリストは、次の戦いの装備になる。</p></div>
+  <div class="cmd-card choice" tabindex="0"><h3>▶ たすけをよぶ</h3><p class="result">先生、家族、友だち、スクールカウンセラー。いつでも選べるコマンド。</p></div>
 </div>
-<div class="message" style="width:100%;">正解のコマンドは1つではありません。<strong>自分の残り体力に合わせて選ぶ</strong> こと、そしてコマンドの種類を増やすことが、セルフケアです。</div>
+<div class="message final" style="width:100%;">正解のコマンドは1つではありません。<strong>自分の残り体力に合わせて選ぶ</strong> こと、そしてコマンドの種類を増やすことが、セルフケアです。</div>
 </div>
 
 </section>
+<div id="hint">コマンドをクリックすると結果が出ます／矢印キーでも移動できます</div><div id="nav"><button id="prev">◀ まえへ</button><span id="counter"></span><button id="next">つぎへ ▶</button></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cur=0, counter=document.getElementById('counter'),
+      prev=document.getElementById('prev'), next=document.getElementById('next');
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ s.classList.toggle('active', j===cur); });
+    counter.textContent=(cur+1)+' / '+slides.length;
+    prev.disabled=(cur===0); next.disabled=(cur===slides.length-1);
+    fit();
+  }
+  function fit(){
+    var s=slides[cur]; if(!s) return;
+    var scale=Math.min(window.innerWidth/1320, window.innerHeight/790, 1);
+    s.style.transform='scale('+scale+')';
+    s.style.transformOrigin='top center';
+    document.body.style.height=(720*scale+70)+'px';
+  }
+  window.addEventListener('resize', fit);
+  prev.addEventListener('click', function(){ show(cur-1); });
+  next.addEventListener('click', function(){ show(cur+1); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key===' '){ show(cur+1); }
+    if(e.key==='ArrowLeft'){ show(cur-1); }
+  });
+  slides.forEach(function(s){
+    var choices=[].slice.call(s.querySelectorAll('.choice'));
+    var final=s.querySelector('.final');
+    function check(){
+      if(final && choices.every(function(c){ return c.classList.contains('revealed'); })){
+        final.classList.add('show');
+      }
+    }
+    choices.forEach(function(c){
+      function reveal(){ c.classList.add('revealed'); check(); }
+      c.addEventListener('click', reveal);
+      c.addEventListener('keydown', function(e){ if(e.key==='Enter'){ reveal(); } });
+    });
+    if(final && choices.length===0){ final.classList.add('show'); }
+  });
+  show(0);
+})();
+</script>
 </body>
 </html>
