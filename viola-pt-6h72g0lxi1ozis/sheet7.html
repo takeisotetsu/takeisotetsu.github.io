@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート7 ABC記録｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート7　ABC記録</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>困った場面を記録する</h2>
+    <p class="note">A（きっかけ）→ B（行動）→ C（その後どうなったか）を分けて書くと、場面のパターンが見えてきます。落ち着いてからで構いません。短くて大丈夫です。</p>
+    <label for="date">日付</label>
+    <input type="date" id="date">
+    <label for="time">時刻</label>
+    <input type="time" id="time">
+    <label for="place">場所・場面</label>
+    <select id="place">
+      <option>家（朝の支度）</option><option>家（食事）</option><option>家（勉強・宿題）</option>
+      <option>家（就寝前）</option><option>家（その他）</option><option>外出先</option>
+      <option>学校・園の行き帰り</option><option>その他</option>
+    </select>
+    <label for="fa">A：直前の状況（きっかけ）</label>
+    <textarea id="fa" rows="2" placeholder="例：テレビを消す時間になった"></textarea>
+    <label for="fb">B：お子さんの行動</label>
+    <textarea id="fb" rows="2" placeholder="例：泣いて床に座り込んだ"></textarea>
+    <label for="fc">C：その後どうなったか（大人の対応と結果）</label>
+    <textarea id="fc" rows="2" placeholder="例：もう5分だけ延長したら落ち着いた"></textarea>
+    <label for="func">その行動で、お子さんが得たものは？（推測で構いません）</label>
+    <select id="func">
+      <option>注目（かまってもらえた）</option><option>要求が通った</option>
+      <option>嫌なことを回避できた</option><option>感覚的（気持ちよさ・刺激）</option>
+      <option>分からない</option>
+    </select>
+    <button id="add" style="width:100%">記録を追加する</button>
+  </div>
+
+  <div class="card">
+    <h2>これまでの記録</h2>
+    <div id="summary" class="note"></div>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p class="note">次回の講座には、この画面か、印刷したものをお持ちください。記録はこのスマートフォンの中だけに残ります。</p>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet7_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var entries = load();
+var now = new Date();
+document.getElementById("date").value = now.toISOString().slice(0,10);
+document.getElementById("time").value = now.toTimeString().slice(0,5);
+document.getElementById("add").addEventListener("click", function(){
+  var e = {
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    place: document.getElementById("place").value,
+    a: document.getElementById("fa").value.trim(),
+    b: document.getElementById("fb").value.trim(),
+    c: document.getElementById("fc").value.trim(),
+    func: document.getElementById("func").value
+  };
+  if (!e.b) { alert("B（お子さんの行動）を書いてください。"); return; }
+  entries.unshift(e);
+  save(entries);
+  document.getElementById("fa").value = "";
+  document.getElementById("fb").value = "";
+  document.getElementById("fc").value = "";
+  render();
+});
+function render(){
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  if (entries.length === 0) {
+    list.innerHTML = '<p class="note">まだ記録はありません。</p>';
+    document.getElementById("summary").textContent = "";
+    return;
+  }
+  var counts = {};
+  entries.forEach(function(e){ counts[e.func] = (counts[e.func] || 0) + 1; });
+  document.getElementById("summary").textContent =
+    "全" + entries.length + "件　／　推測の内訳：" +
+    Object.keys(counts).map(function(k){ return k + " " + counts[k] + "件"; }).join("、");
+  entries.forEach(function(e, idx){
+    var div = document.createElement("div");
+    div.className = "entry";
+    div.innerHTML = '<div class="meta">' + e.date + " " + e.time + "　" + e.place + "</div>" +
+      "<dl><dt>A：きっかけ</dt><dd></dd><dt>B：行動</dt><dd></dd><dt>C：その後</dt><dd></dd></dl>" +
+      '<div class="meta">得たもの（推測）：' + e.func + '</div>';
+    var dds = div.querySelectorAll("dd");
+    dds[0].textContent = e.a; dds[1].textContent = e.b; dds[2].textContent = e.c;
+    var del = document.createElement("button");
+    del.className = "sub"; del.textContent = "この記録を消す";
+    del.addEventListener("click", function(){
+      if (confirm("この記録を消します。よろしいですか？")) {
+        entries.splice(idx, 1); save(entries); render();
+      }
+    });
+    div.appendChild(del);
+    list.appendChild(div);
+  });
+}
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); entries = []; render();
+  }
+});
+render();
+</script>
+</body>
+</html>

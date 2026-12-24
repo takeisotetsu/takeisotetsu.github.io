@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート2 育てたい行動の記録｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート2　育てたい行動の記録</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>育てたい行動</h2>
+    <label for="target">お子さんに育てたい行動を、具体的に1つ書いてください</label>
+    <input type="text" id="target" placeholder="例：7時までに着替え終わる">
+    <label for="start">記録をはじめる日</label>
+    <input type="date" id="start">
+    <p class="note">「〜しない」ではなく「〜する」の形で書くと、ほめる場面が見つけやすくなります（例：×走らない → ○歩く）。</p>
+  </div>
+
+  <div class="card">
+    <h2>2週間の記録</h2>
+    <p class="note">できた回数は、その場で ＋ を押してください。記録が抜けた日があっても大丈夫です。空欄のままで構いません。</p>
+    <div id="days"></div>
+  </div>
+
+  <div class="card">
+    <h2>グラフ</h2>
+    <div class="bars" id="bars"></div>
+    <div class="barlabels" id="barlabels"></div>
+    <p class="note">日によって波があるのは自然なことです。増えているかどうかは、週の合計で見てみましょう。<br>1週目の合計：<span id="w1">0</span>回　／　2週目の合計：<span id="w2">0</span>回</p>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p class="note">次回の講座には、この画面か、印刷したものをお持ちください。</p>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet2_v1";
+var MOODS = ["よくできた", "ふつう", "むずかしかった"];
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var data = load();
+if (!data.days) data.days = {};
+var targetEl = document.getElementById("target");
+var startEl = document.getElementById("start");
+targetEl.value = data.target || "";
+if (!data.start) { var t = new Date(); data.start = t.toISOString().slice(0,10); }
+startEl.value = data.start;
+targetEl.addEventListener("change", function(){ data.target = targetEl.value; save(data); });
+startEl.addEventListener("change", function(){ data.start = startEl.value; save(data); render(); });
+function dayKey(offset){
+  var d = new Date(data.start + "T00:00:00");
+  d.setDate(d.getDate() + offset);
+  return d.toISOString().slice(0,10);
+}
+function fmt(key){
+  var d = new Date(key + "T00:00:00");
+  var w = ["日","月","火","水","木","金","土"][d.getDay()];
+  return (d.getMonth()+1) + "/" + d.getDate() + "（" + w + "）";
+}
+function render(){
+  var wrap = document.getElementById("days");
+  wrap.innerHTML = "";
+  var counts = [];
+  for (var i = 0; i < 14; i++){
+    (function(i){
+      var key = dayKey(i);
+      var rec = data.days[key] || {count:0, mood:-1};
+      counts.push(rec.count);
+      var row = document.createElement("div");
+      row.className = "dayrow";
+      var moodBtns = MOODS.map(function(m, mi){
+        return '<button data-mood="' + mi + '" class="' + (rec.mood === mi ? "sel" : "") + '">' + m + "</button>";
+      }).join("");
+      row.innerHTML = '<div class="date">' + fmt(key) + '</div>' +
+        '<div class="countbox"><button data-act="minus">−</button><div class="num">' + rec.count + '</div><button data-act="plus">＋</button></div>' +
+        '<div class="mood">' + moodBtns + "</div>";
+      row.querySelector('[data-act="plus"]').addEventListener("click", function(){
+        rec.count++; data.days[key] = rec; save(data); render();
+      });
+      row.querySelector('[data-act="minus"]').addEventListener("click", function(){
+        if (rec.count > 0) rec.count--; data.days[key] = rec; save(data); render();
+      });
+      row.querySelectorAll("[data-mood]").forEach(function(b){
+        b.addEventListener("click", function(){
+          rec.mood = (rec.mood === Number(b.dataset.mood)) ? -1 : Number(b.dataset.mood);
+          data.days[key] = rec; save(data); render();
+        });
+      });
+      wrap.appendChild(row);
+    })(i);
+  }
+  var max = Math.max.apply(null, counts.concat([1]));
+  var bars = document.getElementById("bars");
+  var labels = document.getElementById("barlabels");
+  bars.innerHTML = ""; labels.innerHTML = "";
+  counts.forEach(function(c, i){
+    var b = document.createElement("div");
+    b.className = "bar";
+    b.style.height = Math.round(c / max * 100) + "%";
+    b.innerHTML = "<span>" + (c > 0 ? c : "") + "</span>";
+    bars.appendChild(b);
+    var d = new Date(dayKey(i) + "T00:00:00");
+    var l = document.createElement("div");
+    l.textContent = d.getDate();
+    labels.appendChild(l);
+  });
+  document.getElementById("w1").textContent = counts.slice(0,7).reduce(function(a,b){return a+b},0);
+  document.getElementById("w2").textContent = counts.slice(7,14).reduce(function(a,b){return a+b},0);
+}
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+render();
+</script>
+</body>
+</html>

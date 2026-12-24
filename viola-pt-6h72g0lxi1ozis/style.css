@@ -1,0 +1,42 @@
+:root{--main:#5b7f5e;--main-dark:#42634a;--bg:#f7f5ef;--card:#ffffff;--text:#333;--muted:#777;--accent:#e8a13a;--border:#ddd6c4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:17px}
+header{background:var(--main);color:#fff;padding:18px 16px;text-align:center}
+header .org{font-size:13px;letter-spacing:.08em;opacity:.9}
+header h1{margin:4px 0 0;font-size:22px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin-top:0;font-size:19px;color:var(--main-dark)}
+.note{font-size:14px;color:var(--muted)}
+button,.btn{display:inline-block;background:var(--main);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:17px;cursor:pointer;text-decoration:none;min-height:48px}
+button.sub,.btn.sub{background:#fff;color:var(--main-dark);border:2px solid var(--main)}
+button.warn{background:#b0563a}
+button:active{opacity:.8}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:12px;font-size:17px;border:1px solid var(--border);border-radius:8px;margin:4px 0 12px;background:#fff}
+label{font-weight:bold;font-size:15px}
+.sheetlink{display:block;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--main);border-radius:10px;padding:14px 16px;margin-bottom:12px;color:var(--text);text-decoration:none}
+.sheetlink .t{font-weight:bold;font-size:18px}
+.sheetlink .d{font-size:14px;color:var(--muted)}
+.dayrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.dayrow .date{width:96px;font-weight:bold;font-size:15px}
+.countbox{display:flex;align-items:center;gap:8px}
+.countbox .num{font-size:22px;font-weight:bold;min-width:36px;text-align:center}
+.countbox button{padding:8px 14px;min-height:44px;font-size:18px}
+.mood button{background:#eee;color:var(--text);padding:8px 10px;min-height:44px;font-size:15px}
+.mood button.sel{background:var(--accent);color:#fff}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:8px}
+.bar{flex:1;background:var(--main);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bar span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted)}
+.barlabels{display:flex;gap:4px}
+.barlabels div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.entry{border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.entry .meta{font-size:13px;color:var(--muted)}
+.entry dl{margin:6px 0}
+.entry dt{font-weight:bold;font-size:14px;color:var(--main-dark)}
+.entry dd{margin:0 0 6px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 10px 32px}
+#gate{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;max-width:400px;width:100%;text-align:center}
+#gate input{text-align:center;font-size:22px;letter-spacing:.3em}
+.hidden{display:none!important}
+@media print{header{background:#fff;color:#000;border-bottom:2px solid #333}button,.btn{display:none!important}body{background:#fff}.card{border:none}}
