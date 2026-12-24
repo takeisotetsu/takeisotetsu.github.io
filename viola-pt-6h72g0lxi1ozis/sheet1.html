@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート1 行動の3分類｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート1　行動の3分類</h1>
+</header>
+<main>
+  <div class="card">
+    <p class="note">お子さんの行動を3つに分けて書いてみましょう。うまく分けられなくても大丈夫です。次回の講座で一緒に整理します。</p>
+  </div>
+
+  <div class="card">
+    <h2>増やしたい行動</h2>
+    <p class="note">「〜しない」ではなく「〜する」の形で書くと、ほめる場面が見つけやすくなります（例：×走らない → ○歩く）。</p>
+    <input type="text" id="in-grow" placeholder="例：7時までに着替え終わる">
+    <button id="add-grow">追加する</button>
+    <div id="list-grow"></div>
+  </div>
+
+  <div class="card">
+    <h2>減らしたい行動</h2>
+    <p class="note">代わりに「こうしてほしい」という行動も一緒に考えてみましょう。</p>
+    <input type="text" id="in-reduce" placeholder="例：おもちゃを投げる">
+    <button id="add-reduce">追加する</button>
+    <div id="list-reduce"></div>
+  </div>
+
+  <div class="card">
+    <h2>すぐ止める行動</h2>
+    <p class="note">危ない行動だけを書きます。対応のしかたはシート8で家族で決めましょう。</p>
+    <input type="text" id="in-stop" placeholder="例：道路に飛び出す">
+    <button id="add-stop">追加する</button>
+    <div id="list-stop"></div>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p class="note">次回の講座で「増やしたい行動」の中から、シート2で記録する行動を1つ選びます。</p>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet1_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var data = load();
+["grow","reduce","stop"].forEach(function(c){ if (!data[c]) data[c] = []; });
+function render(){
+  ["grow","reduce","stop"].forEach(function(cat){
+    var wrap = document.getElementById("list-" + cat);
+    wrap.innerHTML = "";
+    data[cat].forEach(function(text, idx){
+      var row = document.createElement("div");
+      row.className = "entry";
+      row.innerHTML = "<span></span> ";
+      row.querySelector("span").textContent = text;
+      var del = document.createElement("button");
+      del.className = "sub";
+      del.textContent = "消す";
+      del.addEventListener("click", function(){
+        data[cat].splice(idx, 1); save(data); render();
+      });
+      row.appendChild(del);
+      wrap.appendChild(row);
+    });
+    if (data[cat].length === 0) {
+      var p = document.createElement("p");
+      p.className = "note";
+      p.textContent = "まだ書かれていません。";
+      wrap.appendChild(p);
+    }
+  });
+}
+["grow","reduce","stop"].forEach(function(cat){
+  document.getElementById("add-" + cat).addEventListener("click", function(){
+    var inp = document.getElementById("in-" + cat);
+    var v = inp.value.trim();
+    if (!v) return;
+    if (data[cat].length >= 5) { alert("この欄は5つまでにしましょう。次回の講座で一緒に絞り込みます。"); return; }
+    data[cat].push(v); save(data); inp.value = ""; render();
+  });
+});
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+render();
+</script>
+</body>
+</html>

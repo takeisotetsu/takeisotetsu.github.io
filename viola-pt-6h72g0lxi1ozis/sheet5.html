@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート5 指示の通り方くらべ｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート5　指示の通り方くらべ</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>指示の場面を記録する</h2>
+    <label for="words">指示の言葉</label>
+    <input type="text" id="words" placeholder="例：テレビを消して、着替えよう">
+    <label for="result">通ったかどうか</label>
+    <select id="result">
+      <option>通った</option><option>通らなかった</option>
+    </select>
+    <label for="situation">その時の状況</label>
+    <select id="situation">
+      <option>テレビがついていた</option><option>遊びの途中</option><option>食事中</option><option>支度の途中</option><option>その他</option>
+    </select>
+    <button id="add" style="width:100%">記録する</button>
+    <p class="note">通った場面と通らなかった場面を比べると、タイミングや言い方の違いが見えてきます。通らなかったのは、お子さんのせいでも、親のせいでもありません。</p>
+  </div>
+
+  <div class="card">
+    <h2>記録の一覧</h2>
+    <label><input type="checkbox" id="onlyok" style="width:auto"> 通った場面だけを表示する</label>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet5_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var entries = load();
+function render(){
+  var onlyok = document.getElementById("onlyok").checked;
+  var wrap = document.getElementById("list");
+  wrap.innerHTML = "";
+  var shown = 0;
+  entries.forEach(function(e, idx){
+    if (onlyok && e.result !== "通った") return;
+    shown++;
+    var row = document.createElement("div");
+    row.className = "entry";
+    var head = document.createElement("div");
+    head.className = "meta";
+    head.textContent = e.result + "／状況：" + e.situation;
+    var body = document.createElement("div");
+    body.textContent = e.words;
+    var del = document.createElement("button");
+    del.className = "sub";
+    del.textContent = "この記録を消す";
+    del.addEventListener("click", function(){ entries.splice(idx, 1); save(entries); render(); });
+    row.appendChild(head); row.appendChild(body); row.appendChild(del);
+    wrap.appendChild(row);
+  });
+  if (shown === 0) {
+    wrap.innerHTML = '<p class="note">表示する記録はありません。</p>';
+  }
+}
+document.getElementById("add").addEventListener("click", function(){
+  var words = document.getElementById("words").value.trim();
+  if (!words) { alert("指示の言葉を書いてください。"); return; }
+  entries.unshift({
+    words: words,
+    result: document.getElementById("result").value,
+    situation: document.getElementById("situation").value
+  });
+  save(entries);
+  document.getElementById("words").value = "";
+  render();
+});
+document.getElementById("onlyok").addEventListener("change", render);
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+render();
+</script>
+</body>
+</html>

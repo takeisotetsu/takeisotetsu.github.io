@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート3 ほめ方ふり返り｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート3　ほめ方ふり返り</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>ほめた場面を記録する</h2>
+    <label for="date">日付</label>
+    <input type="date" id="date">
+    <label for="scene">場面</label>
+    <select id="scene">
+      <option>支度</option><option>食事</option><option>勉強</option><option>きょうだい</option><option>その他</option>
+    </select>
+    <label for="words">ほめた言葉</label>
+    <input type="text" id="words" placeholder="例：声をかけたらすぐ着替えられたね">
+    <label for="reaction">お子さんの反応</label>
+    <select id="reaction">
+      <option>喜んだ</option><option>照れた</option><option>無反応</option><option>その他</option>
+    </select>
+    <button id="add" style="width:100%">記録する</button>
+    <p class="note">反応が良かったほめ方には、一覧で「効いた」印を付けられます。お子さんに届くほめ方を見つける材料になります。</p>
+  </div>
+
+  <div class="card">
+    <h2>記録の一覧</h2>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet3_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+function localKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+var entries = load();
+document.getElementById("date").value = localKey(new Date());
+function render(){
+  var wrap = document.getElementById("list");
+  wrap.innerHTML = "";
+  if (entries.length === 0) {
+    wrap.innerHTML = '<p class="note">まだ記録はありません。</p>';
+    return;
+  }
+  entries.forEach(function(e, idx){
+    var row = document.createElement("div");
+    row.className = "entry";
+    var head = document.createElement("div");
+    head.className = "meta";
+    head.textContent = e.date + "／" + e.scene + "／反応：" + e.reaction + (e.star ? "／★効いた" : "");
+    var body = document.createElement("div");
+    body.textContent = e.words;
+    var star = document.createElement("button");
+    star.className = e.star ? "" : "sub";
+    star.textContent = e.star ? "★ 効いた" : "効いた印を付ける";
+    star.addEventListener("click", function(){ e.star = !e.star; save(entries); render(); });
+    var del = document.createElement("button");
+    del.className = "sub";
+    del.textContent = "この記録を消す";
+    del.addEventListener("click", function(){ entries.splice(idx, 1); save(entries); render(); });
+    row.appendChild(head); row.appendChild(body); row.appendChild(star); row.appendChild(document.createTextNode(" ")); row.appendChild(del);
+    wrap.appendChild(row);
+  });
+}
+document.getElementById("add").addEventListener("click", function(){
+  var words = document.getElementById("words").value.trim();
+  if (!words) { alert("ほめた言葉を書いてください。"); return; }
+  entries.unshift({
+    date: document.getElementById("date").value,
+    scene: document.getElementById("scene").value,
+    words: words,
+    reaction: document.getElementById("reaction").value,
+    star: false
+  });
+  save(entries);
+  document.getElementById("words").value = "";
+  render();
+});
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+render();
+</script>
+</body>
+</html>

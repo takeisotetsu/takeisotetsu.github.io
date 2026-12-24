@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート4 スペシャルタイム記録｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート4　スペシャルタイム記録</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>スペシャルタイムの約束</h2>
+    <p>お子さんが選んだ遊びを、短い時間いっしょに楽しむ時間です。この時間は、次の3つを守ります。</p>
+    <p>1. 指示しない<br>2. 教えない<br>3. 否定しない</p>
+    <p class="note">目安は15分ほど、週に1〜2回です。短くても、続けられることが大切です。</p>
+  </div>
+
+  <div class="card">
+    <h2>記録する</h2>
+    <label for="date">日付</label>
+    <input type="date" id="date">
+    <label for="activity">したこと（お子さんが選んだ遊び）</label>
+    <input type="text" id="activity" placeholder="例：ブロック遊び">
+    <label for="minutes">時間（分）</label>
+    <input type="text" id="minutes" inputmode="numeric" placeholder="例：15">
+    <label for="mood">親の感想</label>
+    <select id="mood">
+      <option>楽しかった</option><option>ふつう</option><option>むずかしかった</option>
+    </select>
+    <button id="add" style="width:100%">記録する</button>
+  </div>
+
+  <div class="card">
+    <h2>記録の一覧</h2>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet4_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+function localKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+var entries = load();
+document.getElementById("date").value = localKey(new Date());
+function render(){
+  var wrap = document.getElementById("list");
+  wrap.innerHTML = "";
+  if (entries.length === 0) {
+    wrap.innerHTML = '<p class="note">まだ記録はありません。</p>';
+    return;
+  }
+  entries.forEach(function(e, idx){
+    var row = document.createElement("div");
+    row.className = "entry";
+    var head = document.createElement("div");
+    head.className = "meta";
+    head.textContent = e.date + "／" + e.minutes + "分／感想：" + e.mood;
+    var body = document.createElement("div");
+    body.textContent = e.activity;
+    var del = document.createElement("button");
+    del.className = "sub";
+    del.textContent = "この記録を消す";
+    del.addEventListener("click", function(){ entries.splice(idx, 1); save(entries); render(); });
+    row.appendChild(head); row.appendChild(body); row.appendChild(del);
+    wrap.appendChild(row);
+  });
+}
+document.getElementById("add").addEventListener("click", function(){
+  var activity = document.getElementById("activity").value.trim();
+  var minutes = document.getElementById("minutes").value.trim();
+  if (!activity) { alert("したことを書いてください。"); return; }
+  if (!minutes || isNaN(Number(minutes))) { alert("時間（分）を数字で書いてください。"); return; }
+  entries.unshift({
+    date: document.getElementById("date").value,
+    activity: activity,
+    minutes: Number(minutes),
+    mood: document.getElementById("mood").value
+  });
+  save(entries);
+  document.getElementById("activity").value = "";
+  document.getElementById("minutes").value = "";
+  render();
+});
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+render();
+</script>
+</body>
+</html>

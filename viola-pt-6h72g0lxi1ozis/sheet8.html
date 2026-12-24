@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート8 家のルールと対応手順｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート8　家のルールと対応手順</h1>
+</header>
+<main>
+  <div class="card">
+    <p class="note">危ない行動への対応は、気持ちが荒れている時ではなく、落ち着いている時に家族で決めておくことが大切です。決めたら印刷して、家族みんなが見える場所に貼ってください。</p>
+    <h2>家のルール（3つまで）</h2>
+    <label for="rule1">ルール1</label>
+    <input type="text" id="rule1" placeholder="例：人をたたかない">
+    <label for="rule2">ルール2</label>
+    <input type="text" id="rule2" placeholder="例：道路では手をつなぐ">
+    <label for="rule3">ルール3</label>
+    <input type="text" id="rule3" placeholder="例：危ないものは大人のいる時だけ">
+  </div>
+
+  <div class="card">
+    <h2>守れなかった時の対応手順</h2>
+    <label for="steps">順番に、落ち着いて行うことを書いてください</label>
+    <textarea id="steps" rows="6" placeholder="例：1. 近づいて短く伝える 2. 危ないものを遠ざける 3. 落ち着く場所へ一緒に移動する 4. 落ち着いたら短く振り返る"></textarea>
+    <label for="calm">落ち着く場所・方法</label>
+    <input type="text" id="calm" placeholder="例：自分の部屋のクッションの場所／深呼吸を3回">
+    <p class="note">対応のあとで大人が疲れるのは自然なことです。振り返りは、講座でも一緒にできます。</p>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷して貼る／PDFで保存する</button>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。入力した内容は自動で保存されます。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet8_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var data = load();
+["rule1","rule2","rule3","steps","calm"].forEach(function(id){
+  var el = document.getElementById(id);
+  el.value = data[id] || "";
+  el.addEventListener("change", function(){ data[id] = el.value; save(data); });
+});
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+</script>
+</body>
+</html>

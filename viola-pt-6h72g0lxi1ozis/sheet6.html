@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート6 ごほうびチャート｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+<style>
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stamp{width:52px;height:52px;border-radius:50%;border:2px solid var(--main);background:#fff;color:var(--main-dark);font-size:20px;padding:0;min-height:52px}
+.stamp.on{background:var(--accent);border-color:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート6　ごほうびチャート</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>約束を決める</h2>
+    <label for="target">目標の行動</label>
+    <input type="text" id="target" placeholder="例：7時までに着替え終わる">
+    <label for="goal">ためるポイントの数</label>
+    <input type="text" id="goal" inputmode="numeric" placeholder="例：10">
+    <label for="reward">ポイントがたまったら（ごほうび）</label>
+    <input type="text" id="reward" placeholder="例：週末に好きな遊びを30分">
+    <p class="note">家族の約束：できなかった日にポイントを没収しません。できなかったことを責めません。約束したごほうびは必ず渡します。</p>
+  </div>
+
+  <div class="card">
+    <h2>スタンプ</h2>
+    <p class="note">目標の行動ができたら、お子さんと一緒にスタンプを押しましょう。もう一度押すと取り消せます。</p>
+    <div class="stamps" id="stamps"></div>
+    <p id="progress" style="font-weight:bold"></p>
+    <p id="done" style="font-weight:bold;color:var(--main-dark)"></p>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシートの記録は元に戻せません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet6_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var data = load();
+if (typeof data.stamps !== "number") data.stamps = 0;
+if (!data.goal) data.goal = 10;
+var targetEl = document.getElementById("target");
+var goalEl = document.getElementById("goal");
+var rewardEl = document.getElementById("reward");
+targetEl.value = data.target || "";
+goalEl.value = data.goal;
+rewardEl.value = data.reward || "";
+targetEl.addEventListener("change", function(){ data.target = targetEl.value; save(data); });
+rewardEl.addEventListener("change", function(){ data.reward = rewardEl.value; save(data); });
+goalEl.addEventListener("change", function(){
+  var g = Number(goalEl.value);
+  if (g >= 1 && g <= 50) { data.goal = g; if (data.stamps > g) data.stamps = g; save(data); render(); }
+  else { goalEl.value = data.goal; alert("ポイントの数は1〜50で決めてください。"); }
+});
+function render(){
+  var wrap = document.getElementById("stamps");
+  wrap.innerHTML = "";
+  for (var i = 0; i < data.goal; i++){
+    (function(i){
+      var b = document.createElement("button");
+      b.className = "stamp" + (i < data.stamps ? " on" : "");
+      b.textContent = i < data.stamps ? "★" : (i + 1);
+      b.addEventListener("click", function(){
+        data.stamps = (i < data.stamps) ? i : i + 1;
+        save(data); render();
+      });
+      wrap.appendChild(b);
+    })(i);
+  }
+  document.getElementById("progress").textContent = "いま " + data.stamps + " こ ／ 目標 " + data.goal + " こ" + (data.stamps < data.goal ? "（あと " + (data.goal - data.stamps) + " こ）" : "");
+  document.getElementById("done").textContent = (data.stamps >= data.goal && data.goal > 0) ? "目標に届きました。約束のごほうびを渡しましょう。" : "";
+}
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシートの記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+render();
+</script>
+</body>
+</html>

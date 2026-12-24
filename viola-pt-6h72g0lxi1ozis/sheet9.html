@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シート9 ふり返り｜ファミリーセンター・ヴィオラ</title>
+<link rel="stylesheet" href="style.css">
+<script src="gate.js"></script>
+</head>
+<body>
+<header>
+  <div class="org">ファミリーセンター・ヴィオラ</div>
+  <h1>シート9　ふり返り</h1>
+</header>
+<main>
+  <div class="card">
+    <h2>これまでの記録から</h2>
+    <div id="summary"><p class="note">読み込んでいます。</p></div>
+    <p class="note">ここは、このスマートフォンに残っているシート2・シート3の記録から自動で表示しています。</p>
+  </div>
+
+  <div class="card">
+    <h2>ふり返りを書く</h2>
+    <label for="worked">うまくいった工夫</label>
+    <textarea id="worked" rows="4" placeholder="例：朝の声かけを1回だけにしたら、着替えが進むようになった"></textarea>
+    <label for="keep">これからも続けたいこと</label>
+    <textarea id="keep" rows="3" placeholder="例：スペシャルタイムを週1回続ける"></textarea>
+    <label for="hard">まだ難しいこと</label>
+    <textarea id="hard" rows="3" placeholder="例：きょうだいのけんかの時の対応"></textarea>
+    <p class="note">入力した内容は自動で保存されます。うまくいかなかったことがあっても、それは次の工夫の材料です。</p>
+  </div>
+
+  <div class="card">
+    <button onclick="window.print()">印刷／PDFで保存する</button>
+    <p class="note">最後の講座には、この画面か、印刷したものをお持ちください。</p>
+    <p><a class="btn sub" href="index.html">入口にもどる</a></p>
+    <p><button class="warn" id="clear">記録をすべて消す</button></p>
+    <p class="note">※「すべて消す」を押すと、このシート（ふり返り）の記録は元に戻せません。他のシートの記録は消えません。</p>
+  </div>
+</main>
+<footer>ファミリーセンター・ヴィオラ</footer>
+<script>
+var KEY = "viola_pt_sheet9_v1";
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+function loadRaw(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+var data = load();
+["worked","keep","hard"].forEach(function(id){
+  var el = document.getElementById(id);
+  el.value = data[id] || "";
+  el.addEventListener("change", function(){ data[id] = el.value; save(data); });
+});
+(function(){
+  var lines = [];
+  var s2 = loadRaw("viola_pt_sheet2_v1");
+  if (s2 && s2.days) {
+    var total = 0;
+    Object.keys(s2.days).forEach(function(k){ total += (s2.days[k].count || 0); });
+    lines.push("シート2「育てたい行動の記録」：" + (s2.target ? "「" + s2.target + "」" : "（行動名は未記入）") + "、記録した回数の合計は " + total + " 回でした。");
+  } else {
+    lines.push("シート2の記録は、このスマートフォンには残っていません。");
+  }
+  var s3 = loadRaw("viola_pt_sheet3_v1");
+  if (s3 && s3.length) {
+    var starred = s3.filter(function(e){ return e.star; });
+    lines.push("シート3「ほめ方ふり返り」：" + s3.length + " 件の記録があり、「効いた」印は " + starred.length + " 件でした。");
+    starred.slice(0,3).forEach(function(e){ lines.push("・効いたほめ方：" + e.words); });
+  } else {
+    lines.push("シート3の記録は、このスマートフォンには残っていません。");
+  }
+  var wrap = document.getElementById("summary");
+  wrap.innerHTML = "";
+  lines.forEach(function(t){
+    var p = document.createElement("p");
+    p.textContent = t;
+    wrap.appendChild(p);
+  });
+})();
+document.getElementById("clear").addEventListener("click", function(){
+  if (confirm("このシート（ふり返り）の記録をすべて消します。よろしいですか？")) {
+    localStorage.removeItem(KEY); location.reload();
+  }
+});
+</script>
+</body>
+</html>
