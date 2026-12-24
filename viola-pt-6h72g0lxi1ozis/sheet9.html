@@ -49,7 +49,7 @@ var data = load();
 ["worked","keep","hard"].forEach(function(id){
   var el = document.getElementById(id);
   el.value = data[id] || "";
-  el.addEventListener("change", function(){ data[id] = el.value; save(data); });
+  el.addEventListener("input", function(){ data[id] = el.value; save(data); });
 });
 (function(){
   var lines = [];

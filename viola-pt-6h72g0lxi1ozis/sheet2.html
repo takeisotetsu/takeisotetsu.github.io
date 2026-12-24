@@ -58,7 +58,7 @@ targetEl.value = data.target || "";
 function localKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 if (!data.start) { data.start = localKey(new Date()); }
 startEl.value = data.start;
-targetEl.addEventListener("change", function(){ data.target = targetEl.value; save(data); });
+targetEl.addEventListener("input", function(){ data.target = targetEl.value; save(data); });
 startEl.addEventListener("change", function(){ data.start = startEl.value; save(data); render(); });
 function dayKey(offset){
   var d = new Date(data.start + "T00:00:00");
