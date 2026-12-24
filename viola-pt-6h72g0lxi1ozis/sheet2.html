@@ -55,14 +55,15 @@ if (!data.days) data.days = {};
 var targetEl = document.getElementById("target");
 var startEl = document.getElementById("start");
 targetEl.value = data.target || "";
-if (!data.start) { var t = new Date(); data.start = t.toISOString().slice(0,10); }
+function localKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+if (!data.start) { data.start = localKey(new Date()); }
 startEl.value = data.start;
 targetEl.addEventListener("change", function(){ data.target = targetEl.value; save(data); });
 startEl.addEventListener("change", function(){ data.start = startEl.value; save(data); render(); });
 function dayKey(offset){
   var d = new Date(data.start + "T00:00:00");
   d.setDate(d.getDate() + offset);
-  return d.toISOString().slice(0,10);
+  return localKey(d);
 }
 function fmt(key){
   var d = new Date(key + "T00:00:00");
